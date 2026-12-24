@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react';
-import { api } from './api/api';
+import { Route, Routes } from 'react-router-dom';
+import { useUser } from './context/UserContext';
+import Navbar from './components/Navbar';
+import { ErrorMessage, Loading } from './components/Messages';
+import NotFound from './pages/NotFound';
 
 export default function App() {
-  const [status, setStatus] = useState('checking...');
-
-  useEffect(() => {
-    api('/health')
-      .then((result) => setStatus(result.status))
-      .catch((problem) => setStatus(problem.message));
-  }, []);
+  const { userId, loading, error, loadUsers } = useUser();
+  if (loading) return <Loading />;
+  if (error) return <ErrorMessage text={error} onRetry={loadUsers} />;
 
   return (
-    <main>
-      <h1>FoodRescue</h1>
-      <p>Backend: {status}</p>
-    </main>
+    <div key={userId}>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </div>
   );
 }
