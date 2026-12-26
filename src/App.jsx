@@ -3,6 +3,7 @@ import { useUser } from './context/UserContext';
 import Navbar from './components/Navbar';
 import { ErrorMessage, Loading } from './components/Messages';
 import NotFound from './pages/NotFound';
+import Discover from './pages/Discover';
 
 export default function App() {
   const { userId, loading, error, loadUsers } = useUser();
@@ -14,6 +15,7 @@ export default function App() {
       <Navbar />
       <main>
         <Routes>
+          <Route path="/" element={<Discover />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
