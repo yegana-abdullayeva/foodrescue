@@ -1,9 +1,12 @@
 import { Route, Routes } from 'react-router-dom';
 import { useUser } from './context/UserContext';
+import { FavouritesProvider } from './context/FavouritesContext';
 import Navbar from './components/Navbar';
+import RequireUser from './components/RequireUser';
 import { ErrorMessage, Loading } from './components/Messages';
-import NotFound from './pages/NotFound';
 import Discover from './pages/Discover';
+import Favourites from './pages/Favourites';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   const { userId, loading, error, loadUsers } = useUser();
@@ -11,14 +14,19 @@ export default function App() {
   if (error) return <ErrorMessage text={error} onRetry={loadUsers} />;
 
   return (
-    <div key={userId}>
+    <FavouritesProvider key={userId} userId={userId}>
       <Navbar />
       <main>
         <Routes>
           <Route path="/" element={<Discover />} />
+
+          <Route element={<RequireUser />}>
+            <Route path="/favourites" element={<Favourites />} />
+          </Route>
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-    </div>
+    </FavouritesProvider>
   );
 }

@@ -5,6 +5,7 @@ import ListingFilters from '../components/ListingFilters';
 import ListingCard from '../components/ListingCard';
 import Pagination from '../components/Pagination';
 import { Empty, ErrorMessage, Loading } from '../components/Messages';
+import FavouriteButton from '../components/FavouriteButton';
 
 const EMPTY_FILTERS = {
   search: '', categoryId: '', minPrice: '', maxPrice: '', available: '',
@@ -59,7 +60,9 @@ export default function Discover() {
           {listings.data.length === 0 && <Empty text="Nothing found. Try other filters." />}
           <div className="grid">
             {listings.data.map((listing) => (
-              <ListingCard key={listing.id} listing={listing} />
+              <ListingCard key={listing.id} listing={listing}>
+                    <FavouriteButton listingId={listing.id} />
+               </ListingCard>
             ))}
           </div>
           <Pagination pagination={listings.pagination} onChange={setPage} />
