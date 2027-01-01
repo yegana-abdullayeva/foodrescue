@@ -8,6 +8,7 @@ import Discover from './pages/Discover';
 import Favourites from './pages/Favourites';
 import NotFound from './pages/NotFound';
 import MyListings from './pages/MyListings';
+import Transactions from './pages/Transactions';
 
 export default function App() {
   const { userId, loading, error, loadUsers } = useUser();
@@ -23,6 +24,7 @@ export default function App() {
 
           <Route element={<RequireUser />}>
             <Route path="/favourites" element={<Favourites />} />
+            <Route path="/transactions" element={<Transactions />} />
           </Route>
           
           <Route element={<RequireUser role="business" />}>
